@@ -28,7 +28,6 @@ GEOSITE_KEEP = {
     "GOOGLE-DEEPMIND",
     "YOUTUBE",
     "RU-BLOCKED",
-    "CATEGORY-ADS-ALL",
     "PRIVATE",
 }
 

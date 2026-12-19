@@ -1,3 +1,4 @@
+
 name: Build
 
 on:
@@ -8,6 +9,7 @@ on:
     paths:
       - 'build_slim.py'
       - '.github/workflows/build.yml'
+      - 'scripts/generate_happ_deeplink.py'
 
 permissions:
   contents: write
@@ -21,12 +23,14 @@ jobs:
       - name: Download sources
         run: |
           mkdir -p src
-          curl -fsSL --retry 3 -o src/geoip.dat   https://github.com/runetfreedom/russia-blocked-geoip/releases/latest/download/geoip.dat
+          curl -fsSL --retry 3 -o src/geoip.dat https://github.com/runetfreedom/russia-blocked-geoip/releases/latest/download/geoip.dat
           curl -fsSL --retry 3 -o src/geosite.dat https://github.com/runetfreedom/russia-blocked-geosite/releases/latest/download/geosite.dat
           ls -la src/
 
       - name: Build
-        run: python3 build_slim.py | tee build_report.txt
+        run: |
+          set -o pipefail
+          python3 build_slim.py | tee build_report.txt
 
       - name: Checksums
         run: |
@@ -49,6 +53,12 @@ jobs:
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
 
+      - name: Generate Happ deeplink
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          python3 scripts/generate_happ_deeplink.py
+          cp ROUTING.DEEPLINK out/ROUTING.DEEPLINK
+
       - name: Release
         if: steps.diff.outputs.changed == 'true'
         env:
@@ -58,6 +68,7 @@ jobs:
           gh release create "$tag" \
             out/geoip.dat out/geosite.dat \
             out/geoip.dat.sha256 out/geosite.dat.sha256 out/sha256sums.txt \
+            out/ROUTING.DEEPLINK \
             --title "$tag" --notes-file build_report.txt --latest
 
       # GitHub disables scheduled workflows in public repos after 60 days without commits.

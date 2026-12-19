@@ -26,7 +26,6 @@ GEOIP_KEEP = {
 GEOSITE_KEEP = {
     "CATEGORY-RU",
     "GOOGLE-DEEPMIND",
-    "YOUTUBE",
     "RU-BLOCKED",
     "PRIVATE",
 }

@@ -69,7 +69,7 @@ jobs:
           gh release create "$tag" \
             out/geoip.dat out/geosite.dat \
             out/geoip.dat.sha256 out/geosite.dat.sha256 out/sha256sums.txt \
-            ROUTING.DEEPLINK \
+            ROUTING.DEEPLINK ROUTING_VERSIONED.DEEPLINK \
             --title "$tag" --notes-file build_report.txt --latest
 
       # GitHub disables scheduled workflows in public repos after 60 days without commits.

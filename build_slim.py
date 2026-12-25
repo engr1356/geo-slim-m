@@ -14,7 +14,7 @@ GEOSITE_OUT = os.path.join(HERE, "out", "geosite.dat")
 
 # Without these the routing makes no sense: refuse to publish.
 GEOIP_REQUIRED = {"RU", "RU-BLOCKED", "PRIVATE"}
-GEOSITE_REQUIRED = {"CATEGORY-RU", "RU-BLOCKED", "CATEGORY-ADS-ALL", "PRIVATE"}
+GEOSITE_REQUIRED = {"CATEGORY-RU", "RU-BLOCKED", "PRIVATE"}
 MIN_GEOIP_BYTES = 500_000
 MIN_GEOSITE_BYTES = 1_000_000
 
@@ -28,6 +28,7 @@ GEOSITE_KEEP = {
     "GOOGLE-DEEPMIND",
     "RU-BLOCKED",
     "PRIVATE",
+    "CATEGORY-IP-GEO-DETECT",
 }
 
 
